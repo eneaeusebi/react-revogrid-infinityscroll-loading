@@ -1,7 +1,7 @@
 import { RevoGrid } from "@revolist/react-datagrid";
 import { useMemo, useState } from "react";
 
-import { InfinityScrollPlugin } from "@revolist/revogrid-pro";
+import { InfinityScrollPlugin } from "@idrolab/revogrid-pro";
 
 function Grid() {
   const [loading, setLoading] = useState(false);
@@ -52,7 +52,7 @@ function Grid() {
       {loading && <div>Loading...</div>}
       <RevoGrid
         columns={columns}
-        additionalData={additionalData}
+        additionalData={useMemo(()=> additionalData,[])}
         plugins={[InfinityScrollPlugin]}
       />
     </>
